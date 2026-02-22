@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Furgoriente</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h2 class="logo">Furgoriente</h2>
+      <nav>
+        <a class="active">Dashboard</a>
+        <a>Nueva cotización</a>
+        <a>Resumen</a>
+        <a>Aprobación</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <h1>Dashboard</h1>
+        <div class="user">👤</div>
+      </header>
+
+      <section class="card">
+        <h3>Sistema de Cotizaciones</h3>
+        <button class="btn-primary">Crear Cotización</button>
+      </section>
+    </main>
+
+    <section class="card">
+      <h3>Nueva Cotización</h3>
+    
+      <form class="form-grid">
+        <div class="form-group">
+          <label>Cliente / Empresa</label>
+          <input type="text" placeholder="Nombre del cliente">
+        </div>
+    
+        <div class="form-group">
+          <label>Contacto</label>
+          <input type="text" placeholder="Persona de contacto">
+        </div>
+    
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" placeholder="correo@empresa.com">
+        </div>
+    
+        <div class="form-group">
+          <label>Teléfono</label>
+          <input type="tel" placeholder="3000000000">
+        </div>
+    
+        <div class="form-group">
+          <label>Tipo de furgón</label>
+          <select id="tipoFurgon">
+            <option value="">Seleccionar</option>
+            <option value="seco">Furgón seco</option>
+            <option value="refrigerado">Furgón refrigerado</option>
+            <option value="especial">Furgón especial</option>
+          </select>          
+        </div>
+    
+        <div class="form-group">
+          <label>Observaciones</label>
+          <textarea rows="3"></textarea>
+        </div>
+      </form>
+    
+      <div class="actions">
+        <button type="button" id="btnCalcular" class="btn-primary">
+          Calcular Cotización
+        </button>        
+      </div>
+    </section>
+    <section class="card hidden" id="resumenCotizacion">
+      <h3>Resumen de Cotización</h3>
+    
+      <div class="estado estado-pendiente" id="estadoCotizacion">
+        Pendiente de aprobación
+      </div>
+      
+      <div class="resumen-grid">
+        <div>
+          <span>Tipo de furgón</span>
+          <strong id="resTipo">-</strong>
+        </div>
+    
+        <div>
+          <span>Precio base</span>
+          <strong id="resBase">-</strong>
+        </div>
+    
+        <div>
+          <span>IVA (19%)</span>
+          <strong id="resIva">-</strong>
+        </div>
+    
+        <div class="total">
+          <span>Total</span>
+          <strong id="resTotal">-</strong>
+        </div>
+      </div>
+    
+      <div class="actions">
+        <button id="btnAprobar" class="btn-primary">Aprobar</button>
+        <button id="btnRechazar" class="btn-danger">Rechazar</button>
+        <button id="btnVolver" class="btn-secondary">Volver</button>
+      </div>
+    </section>    
+  </div>
+  <div class="modal hidden" id="modalRechazo">
+    <div class="modal-content">
+      <h3>Motivo de rechazo</h3>
+      <textarea id="motivoRechazo" rows="4" placeholder="Ingrese el motivo del rechazo..."></textarea>
+  
+      <div class="actions">
+        <button id="confirmarRechazo" class="btn-danger">Confirmar rechazo</button>
+        <button id="cancelarRechazo" class="btn-secondary">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</body>
+
+<script src="js/main.js"></script>
+</html>
